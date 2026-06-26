@@ -1,0 +1,38 @@
+syntax = "proto3";
+
+package userrpc;
+
+option go_package = "./userrpc";
+
+// 用户 RPC 服务定义
+service UserRpc {
+    // 根据用户ID查询用户信息
+    rpc GetUserInfo(GetUserInfoReq) returns (GetUserInfoResp);
+    // 创建用户
+    rpc CreateUser(CreateUserReq) returns (CreateUserResp);
+}
+
+// 查询用户信息请求
+message GetUserInfoReq {
+    int64 userId = 1;
+}
+
+// 查询用户信息响应
+message GetUserInfoResp {
+    int64 userId = 1;
+    string username = 2;
+    string email = 3;
+    string createdAt = 4;
+}
+
+// 创建用户请求
+message CreateUserReq {
+    string username = 1;
+    string password = 2;
+    string email = 3;
+}
+
+// 创建用户响应
+message CreateUserResp {
+    int64 userId = 1;
+}

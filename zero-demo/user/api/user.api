@@ -1,0 +1,40 @@
+syntax = "v1"
+
+info (
+	title:  "用户服务API"
+	desc:   "提供用户注册、登录、信息查询"
+	author: "zero-demo"
+)
+
+type (
+	// 注册请求
+	RegisterReq {
+		Username string `json:"username"`
+		Password string `json:"password"`
+		Email    string `json:"email"`
+	}
+	// 注册响应
+	RegisterResp {
+		UserId int64  `json:"userId"`
+		Token  string `json:"token"`
+	}
+	// 用户信息响应
+	UserInfoResp {
+		UserId    int64  `json:"userId"`
+		Username  string `json:"username"`
+		Email     string `json:"email"`
+		CreatedAt string `json:"createdAt"`
+	}
+)
+
+// 用户服务 API 路由定义
+service user-api {
+	// 用户注册
+	@handler register
+	post /api/user/register (RegisterReq) returns (RegisterResp)
+
+	// 获取用户信息
+	@handler userInfo
+	get /api/user/info (int64) returns (UserInfoResp)
+}
+

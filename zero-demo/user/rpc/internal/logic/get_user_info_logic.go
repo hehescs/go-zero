@@ -1,0 +1,54 @@
+package logic
+
+import (
+	"context"
+	"errors"
+
+	"zero-demo/user/rpc/internal/svc"
+	"zero-demo/user/rpc/userrpc"
+
+	"github.com/zeromicro/go-zero/core/logx"
+)
+
+type GetUserInfoLogic struct {
+	ctx    context.Context
+	svcCtx *svc.ServiceContext
+	logx.Logger
+}
+
+func NewGetUserInfoLogic(ctx context.Context, svcCtx *svc.ServiceContext) *GetUserInfoLogic {
+	return &GetUserInfoLogic{
+		ctx:    ctx,
+		svcCtx: svcCtx,
+		Logger: logx.WithContext(ctx),
+	}
+}
+
+func (l *GetUserInfoLogic) GetUserInfo(in *userrpc.GetUserInfoReq) (*userrpc.GetUserInfoResp, error) {
+	// 优先使用 MySQL
+	if l.svcCtx.UserModel != nil {
+		user, err := l.svcCtx.UserModel.FindOne(l.ctx, in.UserId)
+		if err != nil {
+			l.Errorf("查询用户失败: %v", err)
+			return nil, err
+		}
+
+		if user == nil {
+			return nil, errors.New("用户不存在")
+		}
+
+		return &userrpc.GetUserInfoResp{
+			UserId:    user.Id,
+			Username:  user.Username,
+			Email:     user.Email,
+			CreatedAt: user.CreatedAt.Format("2006-01-02 15:04:05"),
+		}, nil
+	}
+
+	// 回退到内存存储
+	user, ok := userStore[in.UserId]
+	if !ok {
+		return nil, errors.New("用户不存在")
+	}
+	return user, nil
+}

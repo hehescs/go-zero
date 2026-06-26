@@ -1,0 +1,19 @@
+Name: user-api
+Host: 0.0.0.0
+Port: 8888
+
+# ✅ RPC 客户端配置（临时使用直连模式）
+# UserRpcConf:
+#   Target: nacos://user.rpc?namespace=public&group=DEFAULT_GROUP&address=localhost:8848&username=nacos&password=nacos
+
+UserRpcConf:
+  Endpoints:
+    - 127.0.0.1:8081
+
+# 注释掉 Nacos 配置中心（先专注服务发现）
+#NacosConfig:
+#  Host: localhost
+#  Port: 8848
+#  Namespace: public
+#  Group: DEFAULT_GROUP
+#  DataId: user-api.yaml
