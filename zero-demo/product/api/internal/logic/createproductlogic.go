@@ -8,6 +8,7 @@ import (
 
 	"zero-demo/product/api/internal/svc"
 	"zero-demo/product/api/internal/types"
+	"zero-demo/product/rpc/product_rpc_client"
 
 	"github.com/zeromicro/go-zero/core/logx"
 )
@@ -27,7 +28,19 @@ func NewCreateProductLogic(ctx context.Context, svcCtx *svc.ServiceContext) *Cre
 }
 
 func (l *CreateProductLogic) CreateProduct(req *types.CreateProductReq) (resp *types.CreateProductResp, err error) {
-	// todo: add your logic here and delete this line
+	// 调用 product.rpc 创建商品
+	result, err := l.svcCtx.ProductRpc.CreateProduct(l.ctx, &product_rpc_client.CreateProductReq{
+		Name:  req.Name,
+		Price: req.Price,
+		Stock: int32(req.Stock),
+	})
 
-	return
+	if err != nil {
+		l.Errorf("调用 ProductRpc.CreateProduct 失败: %v", err)
+		return nil, err
+	}
+
+	return &types.CreateProductResp{
+		ProductId: result.ProductId,
+	}, nil
 }

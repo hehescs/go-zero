@@ -8,6 +8,7 @@ import (
 
 	"zero-demo/product/api/internal/svc"
 	"zero-demo/product/api/internal/types"
+	"zero-demo/product/rpc/product_rpc_client"
 
 	"github.com/zeromicro/go-zero/core/logx"
 )
@@ -27,7 +28,24 @@ func NewGetProductInfoLogic(ctx context.Context, svcCtx *svc.ServiceContext) *Ge
 }
 
 func (l *GetProductInfoLogic) GetProductInfo(req *types.GetProductInfoReq) (resp *types.GetProductInfoResp, err error) {
-	// todo: add your logic here and delete this line
+	// 调用 product.rpc 查询商品信息
+	result, err := l.svcCtx.ProductRpc.GetProductInfo(l.ctx, &product_rpc_client.GetProductInfoReq{
+		ProductId: req.ProductId,
+		UserId:    req.UserId,
+	})
 
-	return
+	if err != nil {
+		l.Errorf("调用 ProductRpc.GetProductInfo 失败: %v", err)
+		return nil, err
+	}
+
+	return &types.GetProductInfoResp{
+		ProductId:     result.ProductId,
+		Name:          result.Name,
+		OriginalPrice: result.OriginalPrice,
+		MemberLevel:   int(result.MemberLevel),
+		Discount:      result.Discount,
+		FinalPrice:    result.FinalPrice,
+		Stock:         int(result.Stock),
+	}, nil
 }

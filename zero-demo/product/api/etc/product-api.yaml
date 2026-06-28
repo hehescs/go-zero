@@ -1,3 +1,10 @@
 Name: product-api
 Host: 0.0.0.0
-Port: 8888
+Port: 8080
+
+# Etcd 服务发现配置（用于发现 product.rpc）
+ProductRpc:
+  Etcd:
+    Hosts:
+      - localhost:2379
+    Key: product.rpc
