@@ -29,12 +29,12 @@ func NewUserModel(conn sqlx.SqlConn) UserModel {
 }
 
 func (m *defaultUserModel) Insert(ctx context.Context, data *User) (sql.Result, error) {
-	query := fmt.Sprintf("insert into %s (username, password, email, created_at) values (?, ?, ?, ?)", m.table)
-	return m.conn.ExecCtx(ctx, query, data.Username, data.Password, data.Email, data.CreatedAt)
+	query := fmt.Sprintf("insert into %s (username, password, email, created_at, member_level) values (?, ?, ?, ?, ?)", m.table)
+	return m.conn.ExecCtx(ctx, query, data.Username, data.Password, data.Email, data.CreatedAt, data.MemberLevel)
 }
 
 func (m *defaultUserModel) FindOne(ctx context.Context, id int64) (*User, error) {
-	query := fmt.Sprintf("select id, username, password, email, created_at from %s where id = ? limit 1", m.table)
+	query := fmt.Sprintf("select id, username, password, email, created_at, member_level from %s where id = ? limit 1", m.table)
 	var resp User
 	err := m.conn.QueryRowCtx(ctx, &resp, query, id)
 	switch err {
@@ -48,7 +48,7 @@ func (m *defaultUserModel) FindOne(ctx context.Context, id int64) (*User, error)
 }
 
 func (m *defaultUserModel) FindOneByUsername(ctx context.Context, username string) (*User, error) {
-	query := fmt.Sprintf("select id, username, password, email, created_at from %s where username = ? limit 1", m.table)
+	query := fmt.Sprintf("select id, username, password, email, created_at, member_level from %s where username = ? limit 1", m.table)
 	var resp User
 	err := m.conn.QueryRowCtx(ctx, &resp, query, username)
 	switch err {
@@ -62,8 +62,8 @@ func (m *defaultUserModel) FindOneByUsername(ctx context.Context, username strin
 }
 
 func (m *defaultUserModel) Update(ctx context.Context, data *User) error {
-	query := fmt.Sprintf("update %s set username = ?, password = ?, email = ? where id = ?", m.table)
-	_, err := m.conn.ExecCtx(ctx, query, data.Username, data.Password, data.Email, data.Id)
+	query := fmt.Sprintf("update %s set username = ?, password = ?, email = ?, member_level = ? where id = ?", m.table)
+	_, err := m.conn.ExecCtx(ctx, query, data.Username, data.Password, data.Email, data.MemberLevel, data.Id)
 	return err
 }
 
