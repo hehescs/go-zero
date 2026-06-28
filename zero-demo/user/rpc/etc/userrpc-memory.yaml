@@ -1,0 +1,12 @@
+Name: user.rpc
+ListenOn: 0.0.0.0:8081
+
+# ✅ Etcd 服务注册配置
+Etcd:
+  Hosts:
+    - localhost:2379
+  Key: user.rpc
+
+# ⚠️ MySQL 配置已禁用（使用内存存储测试）
+# Mysql:
+#   DataSource: root:123456@tcp(localhost:3306)/user_db?charset=utf8mb4&parseTime=true

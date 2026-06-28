@@ -1,0 +1,13 @@
+2026/06/28 17:12:59 ✅ ProductRpc client initialized
+Starting server at 0.0.0.0:8080...
+{"@timestamp":"2026-06-28T17:12:59.506+08:00","caller":"rest/server.go:333","content":"listen tcp 0.0.0.0:8080: bind: Only one usage of each socket address (protocol/network address/port) is normally permitted.","level":"error"}
+panic: listen tcp 0.0.0.0:8080: bind: Only one usage of each socket address (protocol/network address/port) is normally permitted.
+
+goroutine 1 [running]:
+github.com/zeromicro/go-zero/rest.handleError({0x7ff716cbe600, 0xc0002dc370})
+	C:/Users/Administrator/go/pkg/mod/github.com/zeromicro/go-zero@v1.10.2/rest/server.go:334 +0x9d
+github.com/zeromicro/go-zero/rest.(*Server).Start(0x7ff716cbdee0?)
+	C:/Users/Administrator/go/pkg/mod/github.com/zeromicro/go-zero@v1.10.2/rest/server.go:102 +0x2d
+main.main()
+	D:/workspace/demo-project/go-zero/zero-demo/product/api/product.go:33 +0x205
+exit status 2

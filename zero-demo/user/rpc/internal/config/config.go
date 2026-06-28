@@ -12,8 +12,10 @@ type Config struct {
 		DataSource string `json:"dataSource"`
 	} `json:",optional"`
 
-	// ✅ 用 `json:",optional"` 标记为可选
-	// 并且字段名改成 NacosConfig，避免和 RpcServerConf 内部的 Nacos 冲突
+	// Nacos 服务注册配置
+	Nacos NacosConf `json:",optional"`
+
+	// Nacos 配置中心（用于拉取远程配置）
 	NacosConfig NacosConf `json:",optional"`
 }
 
@@ -22,5 +24,7 @@ type NacosConf struct {
 	Port      uint64 `json:"port"`
 	Namespace string `json:"namespace"`
 	Group     string `json:"group"`
-	DataId    string `json:"dataId"`
+	User      string `json:"user,optional"`
+	Password  string `json:"password,optional"`
+	DataId    string `json:"dataId,optional"`
 }

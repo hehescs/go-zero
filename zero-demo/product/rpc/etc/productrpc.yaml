@@ -1,0 +1,19 @@
+Name: product.rpc
+ListenOn: 0.0.0.0:9081
+
+# Etcd 服务注册配置
+Etcd:
+  Hosts:
+    - ${ETCD_HOST:etcd}:2379
+  Key: product.rpc
+
+# MySQL 数据库配置
+Mysql:
+  DataSource: root:123456@tcp(${MYSQL_HOST:mysql}:3306)/product_db?charset=utf8mb4&parseTime=true
+
+# UserRpc 客户端配置（用于调用 user.rpc）
+UserRpc:
+  Etcd:
+    Hosts:
+      - ${ETCD_HOST:etcd}:2379
+    Key: user.rpc

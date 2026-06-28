@@ -1,0 +1,26 @@
+2026/06/28 17:19:55 ℹ️ Nacos config not configured, skip remote config loading
+2026/06/28 17:19:55 ✅ MySQL connection initialized
+Starting rpc server at 0.0.0.0:8081...
+{"@timestamp":"2026-06-28T17:20:55.485+08:00","caller":"stat/usage.go:82","content":"CPU: 0m, MEMORY: Alloc=3.3Mi, TotalAlloc=5.1Mi, Sys=14.3Mi, NumGC=2","level":"stat"}
+{"@timestamp":"2026-06-28T17:20:55.490+08:00","caller":"load/sheddingstat.go:61","content":"(rpc) shedding_stat [1m], cpu: 0, total: 0, pass: 0, drop: 0","level":"stat"}
+{"@timestamp":"2026-06-28T17:21:55.485+08:00","caller":"stat/usage.go:82","content":"CPU: 0m, MEMORY: Alloc=3.4Mi, TotalAlloc=5.2Mi, Sys=14.3Mi, NumGC=2","level":"stat"}
+{"@timestamp":"2026-06-28T17:21:55.490+08:00","caller":"load/sheddingstat.go:61","content":"(rpc) shedding_stat [1m], cpu: 0, total: 0, pass: 0, drop: 0","level":"stat"}
+{"@timestamp":"2026-06-28T17:22:55.485+08:00","caller":"stat/usage.go:82","content":"CPU: 0m, MEMORY: Alloc=3.5Mi, TotalAlloc=5.7Mi, Sys=14.3Mi, NumGC=3","level":"stat"}
+{"@timestamp":"2026-06-28T17:22:55.490+08:00","caller":"load/sheddingstat.go:61","content":"(rpc) shedding_stat [1m], cpu: 0, total: 0, pass: 0, drop: 0","level":"stat"}
+{"@timestamp":"2026-06-28T17:23:55.485+08:00","caller":"stat/usage.go:82","content":"CPU: 0m, MEMORY: Alloc=3.6Mi, TotalAlloc=5.8Mi, Sys=14.3Mi, NumGC=3","level":"stat"}
+{"@timestamp":"2026-06-28T17:23:55.491+08:00","caller":"load/sheddingstat.go:61","content":"(rpc) shedding_stat [1m], cpu: 0, total: 0, pass: 0, drop: 0","level":"stat"}
+{"@timestamp":"2026-06-28T17:24:55.485+08:00","caller":"stat/usage.go:82","content":"CPU: 0m, MEMORY: Alloc=3.4Mi, TotalAlloc=5.9Mi, Sys=14.3Mi, NumGC=4","level":"stat"}
+{"@timestamp":"2026-06-28T17:24:55.490+08:00","caller":"load/sheddingstat.go:61","content":"(rpc) shedding_stat [1m], cpu: 0, total: 0, pass: 0, drop: 0","level":"stat"}
+{"@timestamp":"2026-06-28T17:25:55.485+08:00","caller":"stat/usage.go:82","content":"CPU: 0m, MEMORY: Alloc=3.5Mi, TotalAlloc=6.0Mi, Sys=14.3Mi, NumGC=4","level":"stat"}
+{"@timestamp":"2026-06-28T17:25:55.491+08:00","caller":"load/sheddingstat.go:61","content":"(rpc) shedding_stat [1m], cpu: 0, total: 0, pass: 0, drop: 0","level":"stat"}
+{"@timestamp":"2026-06-28T17:26:55.485+08:00","caller":"stat/usage.go:82","content":"CPU: 0m, MEMORY: Alloc=3.5Mi, TotalAlloc=6.2Mi, Sys=14.3Mi, NumGC=5","level":"stat"}
+{"@timestamp":"2026-06-28T17:26:55.491+08:00","caller":"load/sheddingstat.go:61","content":"(rpc) shedding_stat [1m], cpu: 0, total: 0, pass: 0, drop: 0","level":"stat"}
+{"@timestamp":"2026-06-28T17:27:55.485+08:00","caller":"stat/usage.go:82","content":"CPU: 0m, MEMORY: Alloc=3.6Mi, TotalAlloc=6.3Mi, Sys=14.3Mi, NumGC=5","level":"stat"}
+{"@timestamp":"2026-06-28T17:27:55.490+08:00","caller":"load/sheddingstat.go:61","content":"(rpc) shedding_stat [1m], cpu: 0, total: 0, pass: 0, drop: 0","level":"stat"}
+{"@timestamp":"2026-06-28T17:28:55.485+08:00","caller":"stat/usage.go:82","content":"CPU: 0m, MEMORY: Alloc=3.5Mi, TotalAlloc=6.5Mi, Sys=14.3Mi, NumGC=6","level":"stat"}
+{"@timestamp":"2026-06-28T17:28:55.491+08:00","caller":"load/sheddingstat.go:61","content":"(rpc) shedding_stat [1m], cpu: 0, total: 0, pass: 0, drop: 0","level":"stat"}
+{"@timestamp":"2026-06-28T17:29:55.485+08:00","caller":"stat/usage.go:82","content":"CPU: 0m, MEMORY: Alloc=3.5Mi, TotalAlloc=6.5Mi, Sys=14.3Mi, NumGC=6","level":"stat"}
+{"@timestamp":"2026-06-28T17:29:55.491+08:00","caller":"load/sheddingstat.go:61","content":"(rpc) shedding_stat [1m], cpu: 0, total: 0, pass: 0, drop: 0","level":"stat"}
+{"@timestamp":"2026-06-28T17:30:55.485+08:00","caller":"stat/usage.go:82","content":"CPU: 0m, MEMORY: Alloc=3.5Mi, TotalAlloc=6.7Mi, Sys=14.3Mi, NumGC=7","level":"stat"}
+{"@timestamp":"2026-06-28T17:30:55.491+08:00","caller":"load/sheddingstat.go:61","content":"(rpc) shedding_stat [1m], cpu: 0, total: 0, pass: 0, drop: 0","level":"stat"}
+exit status 0xffffffff

@@ -1,0 +1,26 @@
+Starting server at 0.0.0.0:8080...
+{"@timestamp":"2026-06-28T17:23:20.075+08:00","caller":"p2c/p2c.go:195","content":"p2c - conn: 10.186.40.167:9081, load: 3087, reqs: 1","level":"stat"}
+{"@timestamp":"2026-06-28T17:23:55.829+08:00","caller":"stat/usage.go:82","content":"CPU: 0m, MEMORY: Alloc=3.4Mi, TotalAlloc=5.4Mi, Sys=14.8Mi, NumGC=3","level":"stat"}
+{"@timestamp":"2026-06-28T17:23:55.854+08:00","caller":"load/sheddingstat.go:61","content":"(api) shedding_stat [1m], cpu: 0, total: 3, pass: 3, drop: 0","level":"stat"}
+{"@timestamp":"2026-06-28T17:24:20.076+08:00","caller":"stat/metrics.go:210","content":"(product-api) - qps: 0.1/s, drops: 0, avg time: 5.7ms, med: 11.3ms, 90th: 11.3ms, 99th: 11.3ms, 99.9th: 11.3ms","level":"stat"}
+{"@timestamp":"2026-06-28T17:24:55.828+08:00","caller":"stat/usage.go:82","content":"CPU: 0m, MEMORY: Alloc=3.4Mi, TotalAlloc=5.4Mi, Sys=14.8Mi, NumGC=3","level":"stat"}
+{"@timestamp":"2026-06-28T17:24:55.853+08:00","caller":"load/sheddingstat.go:61","content":"(api) shedding_stat [1m], cpu: 0, total: 0, pass: 0, drop: 0","level":"stat"}
+{"@timestamp":"2026-06-28T17:25:20.076+08:00","caller":"stat/metrics.go:210","content":"(product-api) - qps: 0.0/s, drops: 0, avg time: 0.0ms, med: 0.0ms, 90th: 0.0ms, 99th: 0.0ms, 99.9th: 0.0ms","level":"stat"}
+{"@timestamp":"2026-06-28T17:25:55.828+08:00","caller":"stat/usage.go:82","content":"CPU: 0m, MEMORY: Alloc=3.4Mi, TotalAlloc=5.7Mi, Sys=14.8Mi, NumGC=4","level":"stat"}
+{"@timestamp":"2026-06-28T17:25:55.853+08:00","caller":"load/sheddingstat.go:61","content":"(api) shedding_stat [1m], cpu: 0, total: 0, pass: 0, drop: 0","level":"stat"}
+{"@timestamp":"2026-06-28T17:26:20.076+08:00","caller":"stat/metrics.go:210","content":"(product-api) - qps: 0.0/s, drops: 0, avg time: 0.0ms, med: 0.0ms, 90th: 0.0ms, 99th: 0.0ms, 99.9th: 0.0ms","level":"stat"}
+{"@timestamp":"2026-06-28T17:26:55.829+08:00","caller":"stat/usage.go:82","content":"CPU: 0m, MEMORY: Alloc=3.4Mi, TotalAlloc=5.7Mi, Sys=14.8Mi, NumGC=4","level":"stat"}
+{"@timestamp":"2026-06-28T17:26:55.855+08:00","caller":"load/sheddingstat.go:61","content":"(api) shedding_stat [1m], cpu: 0, total: 0, pass: 0, drop: 0","level":"stat"}
+{"@timestamp":"2026-06-28T17:27:20.076+08:00","caller":"stat/metrics.go:210","content":"(product-api) - qps: 0.0/s, drops: 0, avg time: 0.0ms, med: 0.0ms, 90th: 0.0ms, 99th: 0.0ms, 99.9th: 0.0ms","level":"stat"}
+{"@timestamp":"2026-06-28T17:27:55.828+08:00","caller":"stat/usage.go:82","content":"CPU: 0m, MEMORY: Alloc=3.4Mi, TotalAlloc=5.8Mi, Sys=14.8Mi, NumGC=5","level":"stat"}
+{"@timestamp":"2026-06-28T17:27:55.853+08:00","caller":"load/sheddingstat.go:61","content":"(api) shedding_stat [1m], cpu: 0, total: 0, pass: 0, drop: 0","level":"stat"}
+{"@timestamp":"2026-06-28T17:28:20.076+08:00","caller":"stat/metrics.go:210","content":"(product-api) - qps: 0.0/s, drops: 0, avg time: 0.0ms, med: 0.0ms, 90th: 0.0ms, 99th: 0.0ms, 99.9th: 0.0ms","level":"stat"}
+{"@timestamp":"2026-06-28T17:28:55.828+08:00","caller":"stat/usage.go:82","content":"CPU: 0m, MEMORY: Alloc=3.5Mi, TotalAlloc=5.9Mi, Sys=14.8Mi, NumGC=5","level":"stat"}
+{"@timestamp":"2026-06-28T17:28:55.853+08:00","caller":"load/sheddingstat.go:61","content":"(api) shedding_stat [1m], cpu: 0, total: 0, pass: 0, drop: 0","level":"stat"}
+{"@timestamp":"2026-06-28T17:29:20.076+08:00","caller":"stat/metrics.go:210","content":"(product-api) - qps: 0.0/s, drops: 0, avg time: 0.0ms, med: 0.0ms, 90th: 0.0ms, 99th: 0.0ms, 99.9th: 0.0ms","level":"stat"}
+{"@timestamp":"2026-06-28T17:29:55.828+08:00","caller":"stat/usage.go:82","content":"CPU: 0m, MEMORY: Alloc=3.4Mi, TotalAlloc=6.1Mi, Sys=14.8Mi, NumGC=6","level":"stat"}
+{"@timestamp":"2026-06-28T17:29:55.853+08:00","caller":"load/sheddingstat.go:61","content":"(api) shedding_stat [1m], cpu: 0, total: 0, pass: 0, drop: 0","level":"stat"}
+{"@timestamp":"2026-06-28T17:30:20.076+08:00","caller":"stat/metrics.go:210","content":"(product-api) - qps: 0.0/s, drops: 0, avg time: 0.0ms, med: 0.0ms, 90th: 0.0ms, 99th: 0.0ms, 99.9th: 0.0ms","level":"stat"}
+{"@timestamp":"2026-06-28T17:30:55.829+08:00","caller":"stat/usage.go:82","content":"CPU: 0m, MEMORY: Alloc=3.4Mi, TotalAlloc=6.1Mi, Sys=14.8Mi, NumGC=6","level":"stat"}
+{"@timestamp":"2026-06-28T17:30:55.853+08:00","caller":"load/sheddingstat.go:61","content":"(api) shedding_stat [1m], cpu: 0, total: 0, pass: 0, drop: 0","level":"stat"}
+{"@timestamp":"2026-06-28T17:31:20.076+08:00","caller":"stat/metrics.go:210","content":"(product-api) - qps: 0.0/s, drops: 0, avg time: 0.0ms, med: 0.0ms, 90th: 0.0ms, 99th: 0.0ms, 99.9th: 0.0ms","level":"stat"}

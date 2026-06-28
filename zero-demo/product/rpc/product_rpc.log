@@ -1,0 +1,30 @@
+Starting rpc server at 0.0.0.0:9081...
+{"@timestamp":"2026-06-28T17:23:20.074+08:00","caller":"serverinterceptors/statinterceptor.go:94","content":"10.186.40.167:60401 - /productrpc.ProductRpc/CreateProduct - {\"name\":\"iPhone 15\",\"price\":999.99,\"stock\":100}","duration":"9.0ms","level":"info","span":"e1165e7e6f7d0b4c","trace":"4bb52670b3240df2f7665df05e463178"}
+{"@timestamp":"2026-06-28T17:23:21.813+08:00","caller":"serverinterceptors/statinterceptor.go:94","content":"10.186.40.167:60401 - /productrpc.ProductRpc/GetProductInfo - {\"productId\":1,\"userId\":1}","duration":"2.2ms","level":"info","span":"b3ddd6055485110e","trace":"abd1b16f193af31cb3e9314c5f0facaa"}
+{"@timestamp":"2026-06-28T17:23:22.064+08:00","caller":"serverinterceptors/statinterceptor.go:94","content":"10.186.40.167:60401 - /productrpc.ProductRpc/GetProductInfo - {\"productId\":2,\"userId\":2}","duration":"2.1ms","level":"info","span":"af36d27f15d4af23","trace":"58bda0080118f9212a820f0e26fb93ab"}
+{"@timestamp":"2026-06-28T17:23:29.349+08:00","caller":"stat/usage.go:82","content":"CPU: 0m, MEMORY: Alloc=3.5Mi, TotalAlloc=5.5Mi, Sys=18.3Mi, NumGC=3","level":"stat"}
+{"@timestamp":"2026-06-28T17:23:29.373+08:00","caller":"load/sheddingstat.go:61","content":"(rpc) shedding_stat [1m], cpu: 0, total: 3, pass: 3, drop: 0","level":"stat"}
+{"@timestamp":"2026-06-28T17:24:20.075+08:00","caller":"stat/metrics.go:210","content":"(product.rpc) - qps: 0.1/s, drops: 0, avg time: 4.3ms, med: 9.0ms, 90th: 9.0ms, 99th: 9.0ms, 99.9th: 9.0ms","level":"stat"}
+{"@timestamp":"2026-06-28T17:24:29.349+08:00","caller":"stat/usage.go:82","content":"CPU: 0m, MEMORY: Alloc=3.6Mi, TotalAlloc=5.6Mi, Sys=18.3Mi, NumGC=3","level":"stat"}
+{"@timestamp":"2026-06-28T17:24:29.373+08:00","caller":"load/sheddingstat.go:61","content":"(rpc) shedding_stat [1m], cpu: 0, total: 0, pass: 0, drop: 0","level":"stat"}
+{"@timestamp":"2026-06-28T17:25:20.075+08:00","caller":"stat/metrics.go:210","content":"(product.rpc) - qps: 0.0/s, drops: 0, avg time: 0.0ms, med: 0.0ms, 90th: 0.0ms, 99th: 0.0ms, 99.9th: 0.0ms","level":"stat"}
+{"@timestamp":"2026-06-28T17:25:29.349+08:00","caller":"stat/usage.go:82","content":"CPU: 0m, MEMORY: Alloc=3.5Mi, TotalAlloc=5.9Mi, Sys=18.3Mi, NumGC=4","level":"stat"}
+{"@timestamp":"2026-06-28T17:25:29.372+08:00","caller":"load/sheddingstat.go:61","content":"(rpc) shedding_stat [1m], cpu: 0, total: 0, pass: 0, drop: 0","level":"stat"}
+{"@timestamp":"2026-06-28T17:26:20.074+08:00","caller":"stat/metrics.go:210","content":"(product.rpc) - qps: 0.0/s, drops: 0, avg time: 0.0ms, med: 0.0ms, 90th: 0.0ms, 99th: 0.0ms, 99.9th: 0.0ms","level":"stat"}
+{"@timestamp":"2026-06-28T17:26:29.349+08:00","caller":"stat/usage.go:82","content":"CPU: 0m, MEMORY: Alloc=3.6Mi, TotalAlloc=6.0Mi, Sys=18.3Mi, NumGC=4","level":"stat"}
+{"@timestamp":"2026-06-28T17:26:29.372+08:00","caller":"load/sheddingstat.go:61","content":"(rpc) shedding_stat [1m], cpu: 0, total: 0, pass: 0, drop: 0","level":"stat"}
+{"@timestamp":"2026-06-28T17:27:20.074+08:00","caller":"stat/metrics.go:210","content":"(product.rpc) - qps: 0.0/s, drops: 0, avg time: 0.0ms, med: 0.0ms, 90th: 0.0ms, 99th: 0.0ms, 99.9th: 0.0ms","level":"stat"}
+{"@timestamp":"2026-06-28T17:27:29.349+08:00","caller":"stat/usage.go:82","content":"CPU: 0m, MEMORY: Alloc=3.5Mi, TotalAlloc=6.1Mi, Sys=18.3Mi, NumGC=5","level":"stat"}
+{"@timestamp":"2026-06-28T17:27:29.373+08:00","caller":"load/sheddingstat.go:61","content":"(rpc) shedding_stat [1m], cpu: 0, total: 0, pass: 0, drop: 0","level":"stat"}
+{"@timestamp":"2026-06-28T17:28:20.074+08:00","caller":"stat/metrics.go:210","content":"(product.rpc) - qps: 0.0/s, drops: 0, avg time: 0.0ms, med: 0.0ms, 90th: 0.0ms, 99th: 0.0ms, 99.9th: 0.0ms","level":"stat"}
+{"@timestamp":"2026-06-28T17:28:29.349+08:00","caller":"stat/usage.go:82","content":"CPU: 0m, MEMORY: Alloc=3.6Mi, TotalAlloc=6.2Mi, Sys=18.3Mi, NumGC=5","level":"stat"}
+{"@timestamp":"2026-06-28T17:28:29.373+08:00","caller":"load/sheddingstat.go:61","content":"(rpc) shedding_stat [1m], cpu: 0, total: 0, pass: 0, drop: 0","level":"stat"}
+{"@timestamp":"2026-06-28T17:29:20.075+08:00","caller":"stat/metrics.go:210","content":"(product.rpc) - qps: 0.0/s, drops: 0, avg time: 0.0ms, med: 0.0ms, 90th: 0.0ms, 99th: 0.0ms, 99.9th: 0.0ms","level":"stat"}
+{"@timestamp":"2026-06-28T17:29:29.349+08:00","caller":"stat/usage.go:82","content":"CPU: 0m, MEMORY: Alloc=3.5Mi, TotalAlloc=6.4Mi, Sys=18.3Mi, NumGC=6","level":"stat"}
+{"@timestamp":"2026-06-28T17:29:29.373+08:00","caller":"load/sheddingstat.go:61","content":"(rpc) shedding_stat [1m], cpu: 0, total: 0, pass: 0, drop: 0","level":"stat"}
+{"@timestamp":"2026-06-28T17:30:20.074+08:00","caller":"stat/metrics.go:210","content":"(product.rpc) - qps: 0.0/s, drops: 0, avg time: 0.0ms, med: 0.0ms, 90th: 0.0ms, 99th: 0.0ms, 99.9th: 0.0ms","level":"stat"}
+{"@timestamp":"2026-06-28T17:30:29.349+08:00","caller":"stat/usage.go:82","content":"CPU: 0m, MEMORY: Alloc=3.5Mi, TotalAlloc=6.4Mi, Sys=18.3Mi, NumGC=6","level":"stat"}
+{"@timestamp":"2026-06-28T17:30:29.373+08:00","caller":"load/sheddingstat.go:61","content":"(rpc) shedding_stat [1m], cpu: 0, total: 0, pass: 0, drop: 0","level":"stat"}
+{"@timestamp":"2026-06-28T17:31:20.074+08:00","caller":"stat/metrics.go:210","content":"(product.rpc) - qps: 0.0/s, drops: 0, avg time: 0.0ms, med: 0.0ms, 90th: 0.0ms, 99th: 0.0ms, 99.9th: 0.0ms","level":"stat"}
+{"@timestamp":"2026-06-28T17:31:29.349+08:00","caller":"stat/usage.go:82","content":"CPU: 0m, MEMORY: Alloc=3.5Mi, TotalAlloc=6.5Mi, Sys=18.3Mi, NumGC=7","level":"stat"}
+{"@timestamp":"2026-06-28T17:31:29.373+08:00","caller":"load/sheddingstat.go:61","content":"(rpc) shedding_stat [1m], cpu: 0, total: 0, pass: 0, drop: 0","level":"stat"}

@@ -1,0 +1,11 @@
+2026/06/28 17:22:22 ℹ️ Nacos config not configured, skip remote config loading
+2026/06/28 17:22:22 ✅ MySQL connection initialized
+{"@timestamp":"2026-06-28T17:22:22.551+08:00","caller":"zrpc/server.go:90","content":"listen tcp 0.0.0.0:8081: bind: Only one usage of each socket address (protocol/network address/port) is normally permitted.","level":"error"}
+panic: listen tcp 0.0.0.0:8081: bind: Only one usage of each socket address (protocol/network address/port) is normally permitted.
+
+goroutine 1 [running]:
+github.com/zeromicro/go-zero/zrpc.(*RpcServer).Start(0x7ff60aa3a920?)
+	C:/Users/Administrator/go/pkg/mod/github.com/zeromicro/go-zero@v1.10.2/zrpc/server.go:91 +0x77
+main.main()
+	D:/workspace/demo-project/go-zero/zero-demo/user/rpc/userrpc.go:38 +0x1f2
+exit status 2

@@ -1,23 +1,12 @@
 Name: user.rpc
 ListenOn: 0.0.0.0:8081
 
+# Etcd 服务注册配置
+Etcd:
+  Hosts:
+    - ${ETCD_HOST:etcd}:2379
+  Key: user.rpc
+
 # MySQL 数据库配置
 Mysql:
-  DataSource: root:123456@tcp(localhost:3306)/user_db?charset=utf8mb4&parseTime=true
-
-# ✅ Nacos 服务注册配置（RPC 服务会注册到这里）
-Nacos:
-  Host: localhost
-  Port: 8848
-  Namespace: public
-  Group: DEFAULT_GROUP
-  User: nacos
-  Password: nacos
-
-# 注释掉远程配置（先专注服务发现）
-#NacosConfig:
-#  Host: localhost
-#  Port: 8848
-#  Namespace: public
-#  Group: DEFAULT_GROUP
-#  DataId: user-rpc.yaml
+  DataSource: root:123456@tcp(${MYSQL_HOST:mysql}:3306)/user_db?charset=utf8mb4&parseTime=true

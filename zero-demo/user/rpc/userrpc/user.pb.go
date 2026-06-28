@@ -73,6 +73,7 @@ type GetUserInfoResp struct {
 	Username      string                 `protobuf:"bytes,2,opt,name=username,proto3" json:"username,omitempty"`
 	Email         string                 `protobuf:"bytes,3,opt,name=email,proto3" json:"email,omitempty"`
 	CreatedAt     string                 `protobuf:"bytes,4,opt,name=createdAt,proto3" json:"createdAt,omitempty"`
+	MemberLevel   int32                  `protobuf:"varint,5,opt,name=memberLevel,proto3" json:"memberLevel,omitempty"` // 新增：会员等级
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -133,6 +134,13 @@ func (x *GetUserInfoResp) GetCreatedAt() string {
 		return x.CreatedAt
 	}
 	return ""
+}
+
+func (x *GetUserInfoResp) GetMemberLevel() int32 {
+	if x != nil {
+		return x.MemberLevel
+	}
+	return 0
 }
 
 // 创建用户请求
@@ -248,12 +256,13 @@ const file_user_proto_rawDesc = "" +
 	"\n" +
 	"user.proto\x12\auserrpc\"(\n" +
 	"\x0eGetUserInfoReq\x12\x16\n" +
-	"\x06userId\x18\x01 \x01(\x03R\x06userId\"y\n" +
+	"\x06userId\x18\x01 \x01(\x03R\x06userId\"\x9b\x01\n" +
 	"\x0fGetUserInfoResp\x12\x16\n" +
 	"\x06userId\x18\x01 \x01(\x03R\x06userId\x12\x1a\n" +
 	"\busername\x18\x02 \x01(\tR\busername\x12\x14\n" +
 	"\x05email\x18\x03 \x01(\tR\x05email\x12\x1c\n" +
-	"\tcreatedAt\x18\x04 \x01(\tR\tcreatedAt\"]\n" +
+	"\tcreatedAt\x18\x04 \x01(\tR\tcreatedAt\x12 \n" +
+	"\vmemberLevel\x18\x05 \x01(\x05R\vmemberLevel\"]\n" +
 	"\rCreateUserReq\x12\x1a\n" +
 	"\busername\x18\x01 \x01(\tR\busername\x12\x1a\n" +
 	"\bpassword\x18\x02 \x01(\tR\bpassword\x12\x14\n" +

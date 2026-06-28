@@ -1,0 +1,138 @@
+# Docker Compose 部署配置
+# 完整的微服务系统：MySQL + Etcd + user.rpc + product.rpc + product.api
+
+version: '3.8'
+
+services:
+  # MySQL 数据库
+  mysql:
+    image: mysql:8.0
+    container_name: zero-demo-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: 123456
+      MYSQL_DATABASE: user_db
+      MYSQL_CHARSET: utf8mb4
+      MYSQL_COLLATION: utf8mb4_unicode_ci
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./zero-demo/scripts/mysql-init:/docker-entrypoint-initdb.d:ro
+    networks:
+      - zero-demo-network
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-p123456"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Etcd 服务发现
+  etcd:
+    image: bitnami/etcd:3.5.31
+    container_name: zero-demo-etcd
+    restart: unless-stopped
+    environment:
+      ALLOW_NONE_AUTHENTICATION: "yes"
+      ETCD_ADVERTISE_CLIENT_URLS: "http://etcd:2379"
+      ETCD_LISTEN_CLIENT_URLS: "http://0.0.0.0:2379"
+    ports:
+      - "2379:2379"
+      - "2380:2380"
+    volumes:
+      - etcd_data:/bitnami/etcd
+    networks:
+      - zero-demo-network
+    healthcheck:
+      test: ["CMD", "etcdctl", "endpoint", "health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # user.rpc gRPC 服务
+  user-rpc:
+    build:
+      context: .
+      dockerfile: zero-demo/docker/user-rpc.Dockerfile
+    container_name: zero-demo-user-rpc
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+      etcd:
+        condition: service_healthy
+    environment:
+      - MYSQL_HOST=mysql
+      - ETCD_HOST=etcd
+    ports:
+      - "8081:8081"
+    networks:
+      - zero-demo-network
+    healthcheck:
+      test: ["CMD", "grpc_health_probe", "-addr=localhost:8081"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # product.rpc gRPC 服务
+  product-rpc:
+    build:
+      context: .
+      dockerfile: zero-demo/docker/product-rpc.Dockerfile
+    container_name: zero-demo-product-rpc
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+      etcd:
+        condition: service_healthy
+      user-rpc:
+        condition: service_healthy
+    environment:
+      - MYSQL_HOST=mysql
+      - ETCD_HOST=etcd
+      - USER_RPC_HOST=user-rpc
+    ports:
+      - "9081:9081"
+    networks:
+      - zero-demo-network
+    healthcheck:
+      test: ["CMD", "grpc_health_probe", "-addr=localhost:9081"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  # product.api HTTP API 服务
+  product-api:
+    build:
+      context: .
+      dockerfile: zero-demo/docker/product-api.Dockerfile
+    container_name: zero-demo-product-api
+    restart: unless-stopped
+    depends_on:
+      etcd:
+        condition: service_healthy
+      product-rpc:
+        condition: service_healthy
+    environment:
+      - ETCD_HOST=etcd
+      - PRODUCT_RPC_HOST=product-rpc
+    ports:
+      - "8080:8080"
+    networks:
+      - zero-demo-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+networks:
+  zero-demo-network:
+    driver: bridge
+
+volumes:
+  mysql_data:
+    driver: local
+  etcd_data:
+    driver: local

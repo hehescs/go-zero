@@ -1,0 +1,42 @@
+syntax = "proto3";
+
+package productrpc;
+
+option go_package = "./productrpc";
+
+// 商品 RPC 服务定义
+service ProductRpc {
+    // 创建商品
+    rpc CreateProduct(CreateProductReq) returns (CreateProductResp);
+    // 查询商品信息（含折扣计算）
+    rpc GetProductInfo(GetProductInfoReq) returns (GetProductInfoResp);
+}
+
+// 创建商品请求
+message CreateProductReq {
+    string name = 1;    // 商品名称
+    double price = 2;   // 原价
+    int32 stock = 3;    // 库存
+}
+
+// 创建商品响应
+message CreateProductResp {
+    int64 productId = 1;
+}
+
+// 查询商品请求
+message GetProductInfoReq {
+    int64 productId = 1;  // 商品ID
+    int64 userId = 2;     // 用户ID（用于获取会员等级）
+}
+
+// 查询商品响应
+message GetProductInfoResp {
+    int64 productId = 1;
+    string name = 2;
+    double originalPrice = 3;  // 原价
+    int32 memberLevel = 4;     // 用户会员等级
+    double discount = 5;       // 折扣比例
+    double finalPrice = 6;     // 折后价
+    int32 stock = 7;
+}
