@@ -3,6 +3,7 @@ package logic
 import (
 	"context"
 	"errors"
+	"time"
 
 	"zero-demo/user/rpc/internal/svc"
 	"zero-demo/user/rpc/userrpc"
@@ -24,6 +25,19 @@ func NewGetUserInfoLogic(ctx context.Context, svcCtx *svc.ServiceContext) *GetUs
 	}
 }
 
+// calculateMemberLevel 根据注册时间计算会员等级
+func calculateMemberLevel(createdAt time.Time) int32 {
+	daysSinceRegistration := time.Since(createdAt).Hours() / 24
+
+	if daysSinceRegistration > 90 {
+		return 2 // 金牌会员
+	} else if daysSinceRegistration > 30 {
+		return 1 // 银牌会员
+	} else {
+		return 0 // 普通会员
+	}
+}
+
 func (l *GetUserInfoLogic) GetUserInfo(in *userrpc.GetUserInfoReq) (*userrpc.GetUserInfoResp, error) {
 	// 优先使用 MySQL
 	if l.svcCtx.UserModel != nil {
@@ -37,11 +51,15 @@ func (l *GetUserInfoLogic) GetUserInfo(in *userrpc.GetUserInfoReq) (*userrpc.Get
 			return nil, errors.New("用户不存在")
 		}
 
+		// 计算会员等级（根据注册时间）
+		memberLevel := calculateMemberLevel(user.CreatedAt)
+
 		return &userrpc.GetUserInfoResp{
-			UserId:    user.Id,
-			Username:  user.Username,
-			Email:     user.Email,
-			CreatedAt: user.CreatedAt.Format("2006-01-02 15:04:05"),
+			UserId:      user.Id,
+			Username:    user.Username,
+			Email:       user.Email,
+			CreatedAt:   user.CreatedAt.Format("2006-01-02 15:04:05"),
+			MemberLevel: memberLevel, // 新增：返回会员等级
 		}, nil
 	}
 
@@ -51,4 +69,15 @@ func (l *GetUserInfoLogic) GetUserInfo(in *userrpc.GetUserInfoReq) (*userrpc.Get
 		return nil, errors.New("用户不存在")
 	}
 	return user, nil
+}
+
+// 内存存储（用于测试）
+var userStore = map[int64]*userrpc.GetUserInfoResp{
+	1: {
+		UserId:      1,
+		Username:    "testuser",
+		Email:       "test@example.com",
+		CreatedAt:   "2025-01-01 00:00:00",
+		MemberLevel: 0,
+	},
 }
