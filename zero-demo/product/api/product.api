@@ -1,0 +1,44 @@
+syntax = "v1"
+
+info (
+	title:  "商品服务API"
+	desc:   "提供商品创建和查询，根据用户会员等级计算折扣价格"
+	author: "zero-demo"
+)
+
+type (
+	// 创建商品请求
+	CreateProductReq {
+		Name  string  `json:"name"`
+		Price float64 `json:"price"`
+		Stock int     `json:"stock"`
+	}
+	// 创建商品响应
+	CreateProductResp {
+		ProductId int64 `json:"productId"`
+	}
+	// 查询商品请求
+	GetProductInfoReq {
+		ProductId int64 `json:"productId"`
+		UserId    int64 `json:"userId"`
+	}
+	// 查询商品响应
+	GetProductInfoResp {
+		ProductId     int64   `json:"productId"`
+		Name          string  `json:"name"`
+		OriginalPrice float64 `json:"originalPrice"`
+		MemberLevel   int     `json:"memberLevel"`
+		Discount      float64 `json:"discount"`
+		FinalPrice    float64 `json:"finalPrice"`
+		Stock         int     `json:"stock"`
+	}
+)
+
+service product-api {
+	@handler createProduct
+	post /api/product/create (CreateProductReq) returns (CreateProductResp)
+
+	@handler getProductInfo
+	post /api/product/info (GetProductInfoReq) returns (GetProductInfoResp)
+}
+
